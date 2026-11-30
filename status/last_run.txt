@@ -1,4 +1,4 @@
-run (UTC): started 2026-11-30 10:17:01  finished 10:17:02  broker time: 2026-11-30 12:17
+run (UTC): started 2026-11-30 10:18:02  finished 10:18:06  broker time: 2026-11-30 12:18
 XAUUSD   deriv       6000  BBMA alerts off
 XAUUSD London breakout: sl hit (-234 pips)
 XAUUSD RSI2 pullback: watching
