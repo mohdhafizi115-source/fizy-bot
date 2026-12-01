@@ -26,7 +26,19 @@ void SnapLine(long cid, string name, double price, color c, string text)
 // BBMA template drawn on the snapshot (v2.22, owner: "chart pasangkan template bbma terus"):
 // BB 20,2 (population sd, as MT5's Bands), LWMA 5 / 10 of the highs and of the lows, EMA 50, EMA 90.
 // Drawn as trend-line segments, so the colours are fixed and no .tpl file is needed on the runner.
-bool g_snap_bbma = true;
+bool g_snap_bbma = false;   // v2.71 (1 Dec, owner: "chart semua kasi kosong tanpa apa2 indikator"): plain candles, no indicators
+bool g_snap_plain = true;   // v2.71: also no SMA / RSI on the old RSI2 style
+
+// v2.71: extra line segments drawn on the next Snap() only (e.g. the TLS trendline), cleared after it
+datetime g_seg_t0[], g_seg_t1[];
+double   g_seg_v0[], g_seg_v1[];
+color    g_seg_c[];
+void SnapAddSeg(datetime t0, double v0, datetime t1, double v1, color c)
+{
+   int m = ArraySize(g_seg_t0);
+   ArrayResize(g_seg_t0, m + 1); ArrayResize(g_seg_t1, m + 1); ArrayResize(g_seg_v0, m + 1); ArrayResize(g_seg_v1, m + 1); ArrayResize(g_seg_c, m + 1);
+   g_seg_t0[m] = t0; g_seg_v0[m] = v0; g_seg_t1[m] = t1; g_seg_v1[m] = v1; g_seg_c[m] = c;
+}
 
 void SnapSeg(long cid, string name, datetime t0, double v0, datetime t1, double v1, color c, int w, int style)
 {
@@ -119,7 +131,7 @@ string Snap(string sym, ENUM_TIMEFRAMES tf, string tag, double &levels[], color 
    ChartSetInteger(cid, CHART_COLOR_CHART_DOWN, clrIndianRed);
    ChartSetInteger(cid, CHART_COLOR_CHART_LINE, clrDimGray);
    ChartSetInteger(cid, CHART_COLOR_BID, clrDimGray);
-   if(rsi)
+   if(rsi && !g_snap_plain)
    {
       int h200 = iMA(sym, tf, 200, 0, MODE_SMA, PRICE_CLOSE);
       int h5   = iMA(sym, tf, 5, 0, MODE_SMA, PRICE_CLOSE);
@@ -158,6 +170,12 @@ string Snap(string sym, ENUM_TIMEFRAMES tf, string tag, double &levels[], color 
    }
    for(int i = 0; i < ArraySize(levels); i++)
       SnapLine(cid, "snap_l" + IntegerToString(i), levels[i], i < ArraySize(colors) ? colors[i] : clrBlue, i < ArraySize(labels) ? labels[i] : "");
+   for(int i = 0; i < ArraySize(g_seg_t0); i++)
+   {
+      SnapSeg(cid, "snap_seg" + IntegerToString(i), g_seg_t0[i], g_seg_v0[i], g_seg_t1[i], g_seg_v1[i], g_seg_c[i], 2, STYLE_SOLID);
+      ObjectSetInteger(cid, "snap_seg" + IntegerToString(i), OBJPROP_BACK, false);
+   }
+   ArrayResize(g_seg_t0, 0); ArrayResize(g_seg_t1, 0); ArrayResize(g_seg_v0, 0); ArrayResize(g_seg_v1, 0); ArrayResize(g_seg_c, 0);
    ChartRedraw(cid);
    Sleep(g_snap_bbma && !rsi ? 3000 : 2000);     // let the chart load its bars, indicators and the BBMA lines
    ChartRedraw(cid);

@@ -182,6 +182,10 @@ void TlsInit()
                          tl_sym, InpTlsSwing, InpTlsWait, InpTlsStepK, InpTlsTpR, n, vol, pnl));
 }
 
+// v2.71: the last signal's drawing (trendline points, break bar, S/R level) for the Telegram chart
+datetime tg_t1 = 0, tg_t2 = 0, tg_tb = 0, tg_tj = 0, tg_tk = 0;
+double   tg_v1 = 0, tg_v2 = 0, tg_vj = 0, tg_lev = 0;
+
 double TlsLine(double &v[], int i1, int i2, int x) { return v[i2] + (v[i2] - v[i1]) / (i2 - i1) * (x - i2); }
 
 // replays the closed M15 bars; returns +1 / -1 if the LAST closed bar gives a signal, 0 otherwise; atr of that bar
@@ -203,7 +207,7 @@ int TlsSignal(double &atrOut)
    int sh[], sl[]; int nh = 0, nl = 0;
    int uh = -1, ul = -1;
    // pending S/R waits: break bar, dir, i1, i2, level
-   int pj[], pd[], p1[], p2[]; double pl[]; int np = 0;
+   int pj[], pd[], p1[], p2[], pk[]; double pl[]; int np = 0;
    int last = n - 1, res = 0;
    for(int j = 2 * sw + 1; j < n; j++)
    {
@@ -216,25 +220,25 @@ int TlsSignal(double &atrOut)
       MqlDateTime t; TimeToStruct(r[j].time, t);
       int mins = t.hour * 60 + t.min;
       bool ok = mins >= 90 && mins < 1425;
-      int sig = 0;
+      int sig = 0, si1 = -1, si2 = -1, sk = -1, sjb = j; double slev = 0;
       if(nh >= 2)
       {
          int i1 = sh[nh - 2], i2 = sh[nh - 1];
          if(h[i2] < h[i1] && uh != i2 && j - 1 > i2 && c[j] > TlsLine(h, i1, i2, j) && c[j - 1] <= TlsLine(h, i1, i2, j - 1))
          {
             uh = i2;
-            double lev = 0; bool has = false;
+            double lev = 0; bool has = false; int kk = -1;
             for(int k = MathMax(0, nh - 50); k < nh; k++)
             {
                int s = sh[k];
                if(h[s] <= c[j]) continue;
                bool unb = true;
                for(int q = s + 1; q <= j; q++) if(h[q] >= h[s]) { unb = false; break; }
-               if(unb && (!has || h[s] < lev)) { lev = h[s]; has = true; }
+               if(unb && (!has || h[s] < lev)) { lev = h[s]; has = true; kk = s; }
             }
-            if(!has) { if(ok) sig = 1; }
-            else { ArrayResize(pj, np + 1); ArrayResize(pd, np + 1); ArrayResize(p1, np + 1); ArrayResize(p2, np + 1); ArrayResize(pl, np + 1);
-                   pj[np] = j; pd[np] = 1; p1[np] = i1; p2[np] = i2; pl[np] = lev; np++; }
+            if(!has) { if(ok) { sig = 1; si1 = i1; si2 = i2; } }
+            else { ArrayResize(pj, np + 1); ArrayResize(pd, np + 1); ArrayResize(p1, np + 1); ArrayResize(p2, np + 1); ArrayResize(pl, np + 1); ArrayResize(pk, np + 1);
+                   pj[np] = j; pd[np] = 1; p1[np] = i1; p2[np] = i2; pl[np] = lev; pk[np] = kk; np++; }
          }
       }
       if(nl >= 2)
@@ -243,18 +247,18 @@ int TlsSignal(double &atrOut)
          if(l[i2] > l[i1] && ul != i2 && j - 1 > i2 && c[j] < TlsLine(l, i1, i2, j) && c[j - 1] >= TlsLine(l, i1, i2, j - 1))
          {
             ul = i2;
-            double lev = 0; bool has = false;
+            double lev = 0; bool has = false; int kk = -1;
             for(int k = MathMax(0, nl - 50); k < nl; k++)
             {
                int s = sl[k];
                if(l[s] >= c[j]) continue;
                bool unb = true;
                for(int q = s + 1; q <= j; q++) if(l[q] <= l[s]) { unb = false; break; }
-               if(unb && (!has || l[s] > lev)) { lev = l[s]; has = true; }
+               if(unb && (!has || l[s] > lev)) { lev = l[s]; has = true; kk = s; }
             }
-            if(!has) { if(ok && sig == 0) sig = -1; }
-            else { ArrayResize(pj, np + 1); ArrayResize(pd, np + 1); ArrayResize(p1, np + 1); ArrayResize(p2, np + 1); ArrayResize(pl, np + 1);
-                   pj[np] = j; pd[np] = -1; p1[np] = i1; p2[np] = i2; pl[np] = lev; np++; }
+            if(!has) { if(ok && sig == 0) { sig = -1; si1 = i1; si2 = i2; } }
+            else { ArrayResize(pj, np + 1); ArrayResize(pd, np + 1); ArrayResize(p1, np + 1); ArrayResize(p2, np + 1); ArrayResize(pl, np + 1); ArrayResize(pk, np + 1);
+                   pj[np] = j; pd[np] = -1; p1[np] = i1; p2[np] = i2; pl[np] = lev; pk[np] = kk; np++; }
          }
       }
       int keep = 0;
@@ -268,13 +272,24 @@ int TlsSignal(double &atrOut)
             {
                double L0 = pd[q] == 1 ? TlsLine(h, p1[q], p2[q], j) : TlsLine(l, p1[q], p2[q], j);
                if((pd[q] == 1 && c[j] < L0) || (pd[q] == -1 && c[j] > L0)) stay = false;
-               else if((pd[q] == 1 && c[j] > pl[q]) || (pd[q] == -1 && c[j] < pl[q])) { if(ok && sig == 0) sig = pd[q]; stay = false; }
+               else if((pd[q] == 1 && c[j] > pl[q]) || (pd[q] == -1 && c[j] < pl[q])) { if(ok && sig == 0) { sig = pd[q]; si1 = p1[q]; si2 = p2[q]; sk = pk[q]; slev = pl[q]; sjb = pj[q]; } stay = false; }
             }
          }
-         if(stay) { pj[keep] = pj[q]; pd[keep] = pd[q]; p1[keep] = p1[q]; p2[keep] = p2[q]; pl[keep] = pl[q]; keep++; }
+         if(stay) { pj[keep] = pj[q]; pd[keep] = pd[q]; p1[keep] = p1[q]; p2[keep] = p2[q]; pl[keep] = pl[q]; pk[keep] = pk[q]; keep++; }
       }
       np = keep;
-      if(j == last) res = sig;
+      if(j == last)
+      {
+         res = sig;
+         if(sig != 0 && si1 >= 0)
+         {
+            double v[]; ArrayResize(v, n);
+            for(int q = 0; q < n; q++) v[q] = sig == 1 ? h[q] : l[q];
+            tg_t1 = r[si1].time; tg_v1 = v[si1]; tg_t2 = r[si2].time; tg_v2 = v[si2];
+            tg_tj = r[j].time; tg_vj = TlsLine(v, si1, si2, j); tg_tb = r[sjb].time;
+            tg_lev = slev; tg_tk = sk >= 0 ? r[sk].time : 0;
+         }
+      }
    }
    atrOut = atr[last];
    return res;
@@ -345,6 +360,9 @@ void TlsOnTimer()
    TlsSetTp(bk, d, tp);
    double lv[2]; color lc[2]; string lb[2];
    lv[0] = last; lc[0] = clrBlue; lb[0] = "entry"; lv[1] = tp; lc[1] = clrSeaGreen; lb[1] = "TP";
+   // v2.71: the setup on the chart - the trendline through the two swings to the signal bar, and the S/R level it broke
+   if(tg_t1 > 0) SnapAddSeg(tg_t1, tg_v1, tg_tj, tg_vj, clrMagenta);
+   if(tg_lev > 0 && tg_tk > 0) SnapAddSeg(tg_tk, tg_lev, tg_tj, tg_lev, clrDarkOrange);
    string fn = Snap(tl_sym, PERIOD_M15, "TLE", lv, lc, lb, 0, 0, 0, 0, false);
    TlsEvent(StringFormat("TLSR %s %s | M15 trendline broken and the nearest %s broken too | %s %.2f lot at %s, TP %s (basket +%.2f), "
                          "next layer %s, NO stop loss",
