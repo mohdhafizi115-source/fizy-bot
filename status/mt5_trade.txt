@@ -1,34 +1,34 @@
-shift ended (UTC): 2026-12-03 01:34
+shift ended (UTC): 2026-12-03 07:11
 open
-2026.12.03 03:34:14
+2026.12.03 09:11:45
 BBMA indicator compile: ex5 exists True
 EA compile: ex5 exists True
-  Result: 0 errors, 0 warnings, 12037 ms elapsed, cpu='X64 Regular'
+  Result: 0 errors, 0 warnings, 11852 ms elapsed, cpu='X64 Regular'
 events: London 1 lines, NR7 0, Gotobi 0, gold auction 0
-  HI	0	00:56:35.933	FizyLB (XAUUSD.c,M15)	MART EVENT MART ORDER PLACED XAUUSD.c | both sides, no D1 filter: BUY STOP 3645.48 + SELL STOP 3636.75 ($x away), lot 0.01, the first fill deletes the other, no SL
-  HD	0	01:02:57.974	FizyLB (XAUUSD.c,M15)	CTrade::OrderSend: modify #<num> at 3645.84 (sl: 0.00 tp: 0.00) [invalid request]
-  GG	0	01:02:58.330	FizyLB (XAUUSD.c,M15)	MART EVENT MART ORDER PLACED XAUUSD.c | both sides, no D1 filter: BUY STOP 3650.24 ($x away), lot 0.01, the first fill deletes the other, no SL
-  OS	0	01:02:58.688	FizyLB (XAUUSD.c,M15)	MART EVENT MART BUY XAUUSD.c | basket opened: the OCO stop filled at 3645.73, lot 0.01; no SL until price is 1.0 ATR beyond the basket breakeven
-  MF	0	01:04:10.498	FizyLB (XAUUSD.c,M15)	MART EVENT MART TRAIL XAUUSD.c | BUY basket of 1 position(s), 0.01 lot, floating 3.05: profit locked, NO SL; a SELL STOP at 3648.73 trails 2.33 behind the price (basket +3.00 at worst); when it fills the EA closes the whole BUY basket and the stop starts the next basket
-  CD	0	01:04:13.787	FizyLB (XAUUSD.c,M15)	MART EVENT MART BASKET CLOSED XAUUSD.c | BUY basket of 1 position(s), 0.01 lot, closed on its trailing line, profit 2.84 | IMG:snap_MRT_XAUUSD_c_<num>_<num>_593.png
-  NJ	0	01:04:13.788	FizyLB (XAUUSD.c,M15)	MART EVENT MART SELL XAUUSD.c | basket opened: the flip stop (video trail) filled at 3648.73, lot 0.01; no SL until price is 1.0 ATR beyond the basket breakeven
-  OQ	0	01:07:02.576	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 2: 0.02 at 3653.64 (4.78 = 1.0 ATR below/above the last entry), basket 0.03 lot, floating -5.51; next add 4.78 further, trail arms 4.78 beyond the basket breakeven
-  NR	0	01:08:10.295	FizyLB (XAUUSD.c,M15)	MART EVENT MART TRAIL XAUUSD.c | SELL basket of 2 position(s), 0.03 lot, floating 3.19: profit locked, NO SL; a BUY STOP at 3651.00 trails 2.40 behind the price (basket +3.00 at worst); when it fills the EA closes the whole SELL basket and the stop starts the next basket
-  IF	0	01:08:22.573	FizyLB (XAUUSD.c,M15)	MART EVENT MART BASKET CLOSED XAUUSD.c | SELL basket of 2 position(s), 0.03 lot, closed on its trailing line, profit 2.95 | IMG:snap_MRT_XAUUSD_c_<num>_<num>_375.png
-  LM	0	01:08:22.573	FizyLB (XAUUSD.c,M15)	MART EVENT MART BUY XAUUSD.c | basket opened: the flip stop (video trail) filled at 3651.00, lot 0.01; no SL until price is 1.0 ATR beyond the basket breakeven
-  IJ	0	01:11:50.674	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | BUY level 2: 0.02 at 3645.83 (4.96 = 1.0 ATR below/above the last entry), basket 0.03 lot, floating -5.76; next add 4.96 further, trail arms 4.96 beyond the basket breakeven
-  w: telegram ok: MART SELL XAUUSD.c
-  w: telegram ok: MART TRAIL XAUUSD.c
+  QM	0	06:02:45.016	FizyLB (XAUUSD.c,M15)	MART EVENT MART ORDER PLACED XAUUSD.c | both sides, no D1 filter: BUY STOP 3651.20 + SELL STOP 3640.38 ($x away), lot 0.01, the first fill deletes the other, no SL
+  NG	0	06:08:56.849	FizyLB (XAUUSD.c,M15)	MART EVENT MART BUY XAUUSD.c | basket opened: the OCO stop filled at 3651.19, lot 0.01; no SL until price is 1.0 ATR beyond the basket breakeven
+  LS	0	06:11:04.225	FizyLB (XAUUSD.c,M15)	MART EVENT MART TRAIL XAUUSD.c | BUY basket of 1 position(s), 0.01 lot, floating 3.29: profit locked, NO SL; a SELL STOP at 3654.19 trails 2.59 behind the price (basket +3.00 at worst); when it fills the EA closes the whole BUY basket and the stop starts the next basket
+  KG	0	06:11:13.306	FizyLB (XAUUSD.c,M15)	MART EVENT MART BASKET CLOSED XAUUSD.c | BUY basket of 1 position(s), 0.01 lot, closed on its trailing line, profit 3.04 | IMG:snap_MRT_XAUUSD_c_<num>_<num>_484.png
+  GM	0	06:11:13.307	FizyLB (XAUUSD.c,M15)	MART EVENT MART SELL XAUUSD.c | basket opened: the flip stop (video trail) filled at 3654.19, lot 0.01; no SL until price is 1.0 ATR beyond the basket breakeven
+  FD	0	06:20:30.349	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 2: 0.02 at 3659.67 (5.30 = 1.0 ATR below/above the last entry), basket 0.03 lot, floating -6.03; next add 5.30 further, trail arms 5.30 beyond the basket breakeven
+  JF	0	06:23:22.248	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 3: 0.03 at 3664.86 (5.38 = 1.0 ATR below/above the last entry), basket 0.06 lot, floating -23.31; next add 5.38 further, trail arms 5.38 beyond the basket breakeven
+  JE	0	06:38:43.854	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 4: 0.04 at 3670.72 (5.58 = 1.0 ATR below/above the last entry), basket 0.10 lot, floating -59.82; next add 5.58 further, trail arms 5.58 beyond the basket breakeven
+  MG	0	06:41:40.421	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 5: 0.05 at 3676.84 (5.90 = 1.0 ATR below/above the last entry), basket 0.15 lot, floating -123.60; next add 5.90 further, trail arms 5.90 beyond the basket breakeven
+  NH	0	06:42:42.055	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 6: 0.06 at 3683.62 (6.25 = 1.0 ATR below/above the last entry), basket 0.21 lot, floating -227.00; next add 6.25 further, trail arms 6.25 beyond the basket breakeven
+  HI	0	06:46:44.300	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 7: 0.07 at 3690.26 (6.63 = 1.0 ATR below/above the last entry), basket 0.28 lot, floating -371.42; next add 6.63 further, trail arms 6.63 beyond the basket breakeven
+  KJ	0	07:06:52.925	FizyLB (XAUUSD.c,M15)	MART EVENT MART TRAIL XAUUSD.c | SELL basket of 7 position(s), 0.28 lot, floating 6.58: profit locked, NO SL; a BUY STOP at 3677.21 trails 3.56 behind the price (basket +3.00 at worst); when it fills the EA closes the whole SELL basket and the stop starts the next basket
+  w: telegram ok: ERROR
   w: telegram ok: MART BASKET CLOSED XAUUSD.c
-  w: telegram ok: MART ORDER PLACED XAUUSD.c
   w: telegram ok: MART ORDER PLACED XAUUSD.c
   w: telegram ok: MART BUY XAUUSD.c
   w: telegram ok: MART TRAIL XAUUSD.c
   w: telegram ok: MART BASKET CLOSED XAUUSD.c
   w: telegram ok: MART SELL XAUUSD.c
   w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART TRAIL XAUUSD.c
-  w: telegram ok: MART BASKET CLOSED XAUUSD.c
-  w: telegram ok: MART BUY XAUUSD.c
   w: telegram ok: MART ADD XAUUSD.c
-  w: shift end: done=False, state=2026.12.03 03:34:14|0|0
+  w: telegram ok: MART ADD XAUUSD.c
+  w: telegram ok: MART ADD XAUUSD.c
+  w: telegram ok: MART ADD XAUUSD.c
+  w: telegram ok: MART ADD XAUUSD.c
+  w: telegram ok: MART TRAIL XAUUSD.c
+  w: shift end: done=False, state=2026.12.03 09:11:45|0|0
