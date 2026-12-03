@@ -1,34 +1,18 @@
-shift ended (UTC): 2026-12-03 12:48
+shift ended (UTC): 2026-12-03 18:25
 open
-2026.12.03 14:48:45
+2026.12.03 20:25:42
 BBMA indicator compile: ex5 exists True
 EA compile: ex5 exists True
-  Result: 0 errors, 0 warnings, 11835 ms elapsed, cpu='X64 Regular'
+  Result: 0 errors, 0 warnings, 11792 ms elapsed, cpu='X64 Regular'
 events: London 1 lines, NR7 0, Gotobi 0, gold auction 0
-  IP	0	09:45:15.810	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 4: 0.04 at 3675.70 (5.38 = 1.0 ATR below/above the last entry), basket 0.10 lot, floating -56.96; next add 5.38 further, trail arms 5.38 beyond the basket breakeven
-  QD	0	09:50:06.631	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 5: 0.05 at 3681.31 (5.44 = 1.0 ATR below/above the last entry), basket 0.15 lot, floating -114.38; next add 5.44 further, trail arms 5.44 beyond the basket breakeven
-  HE	0	09:53:47.977	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 6: 0.06 at 3687.33 (5.63 = 1.0 ATR below/above the last entry), basket 0.21 lot, floating -206.38; next add 5.63 further, trail arms 5.63 beyond the basket breakeven
-  GF	0	09:57:00.754	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 7: 0.07 at 3692.50 (5.99 = 1.0 ATR below/above the last entry), basket 0.28 lot, floating -322.93; next add 5.99 further, trail arms 5.99 beyond the basket breakeven
-  FF	0	09:58:51.148	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 8: 0.08 at 3699.05 (6.46 = 1.0 ATR below/above the last entry), basket 0.36 lot, floating -513.75; next add 6.46 further, trail arms 6.46 beyond the basket breakeven
-  CG	0	10:00:16.677	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 9: 0.09 at 3707.81 (6.85 = 1.0 ATR below/above the last entry), basket 0.45 lot, floating -855.55; next add 6.85 further, trail arms 6.85 beyond the basket breakeven
-  JH	0	10:02:30.131	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 10: 0.10 at 3715.62 (7.40 = 1.0 ATR below/above the last entry), basket 0.55 lot, floating -1209.34; next add 7.40 further, trail arms 7.40 beyond the basket breakeven
-  OI	0	10:11:29.259	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 11: 0.11 at 3723.54 (7.45 = 1.0 ATR below/above the last entry), basket 0.66 lot, floating -1621.79; next add 7.45 further, trail arms 7.45 beyond the basket breakeven
-  NI	0	10:51:44.943	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 12: 0.12 at 3731.31 (7.34 = 1.0 ATR below/above the last entry), basket 0.78 lot, floating -2134.50; next add 7.34 further, trail arms 7.34 beyond the basket breakeven
-  KJ	0	10:59:03.943	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 13: 0.13 at 3739.13 (7.68 = 1.0 ATR below/above the last entry), basket 0.91 lot, floating -2752.38; next add 7.68 further, trail arms 7.68 beyond the basket breakeven
-  RK	0	11:22:45.558	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 14: 0.14 at 3746.73 (7.67 = 1.0 ATR below/above the last entry), basket 1.05 lot, floating -3455.16; next add 7.67 further, trail arms 7.67 beyond the basket breakeven
-  FK	0	12:24:49.444	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 15: 0.15 at 3756.04 (8.84 = 1.0 ATR below/above the last entry), basket 1.20 lot, floating -4432.64; next add 8.84 further, trail arms 8.84 beyond the basket breakeven
+  ER	0	12:50:21.665	FizyLB (XAUUSD.c,M15)	EVENT STARTED | server time 2026.12.03 14:50, 0 open position(s), 0 pending order(s), lot 0.01 | account USC demo | XAUUSD.c spread 0.39 (39 pts) = 0.39 USC per 0.01 lot, contract 1, min lot 0.01 | BTCUSD not found
+  HS	0	12:50:21.673	FizyLB (XAUUSD.c,M15)	MART EVENT MART ONLINE | XAUUSD.c FLEX (v2.62, video trail + martingale): ATR(14, M5) now $x Flat: BUY STOP / SELL STOP 1.0 ATR away, the first fill opens the basket; every 1.0 ATR against the last entry adds the next lot (0.01, 0.02, 0.03 ... unlimited); once the basket is +1.0 ATR the stop line of every position trails 0.5 ATR behind the price and never below the whole basket +3.00, with an opposite stop 0.2 ATR inside it that starts the next basket (v2.70: NO SL on the positions, the stop sits ON the line and its fill closes the basket); NO stop loss before that; new baskets stop once the day's closed profit reaches 0 | open: 15 position(s), 1.20 lot, floating -4256.69
+  DE	0	12:50:21.674	FizyLB (XAUUSD.c,M15)	MART EVENT MART SELL XAUUSD.c | basket opened: the OCO stop filled at 3756.04, lot 1.20; no SL until price is 1.0 ATR beyond the basket breakeven
+  FM	0	12:50:21.973	FizyLB (XAUUSD.c,M15)	TLS EVENT TLSR ONLINE | XAUUSD.c M15 trendline + S/R break (swing 10, wait 120 bars) opens a basket at 0.01; every 1.5 ATR(M15) against the last entry adds the next lot (0.01, 0.02, 0.03 ... unlimited), NO stop loss; TP of all positions = the whole basket +3x the first layer's risk | open: 0 position(s), 0.00 lot, floating 0.00
+  OS	0	13:07:29.395	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 16: 0.16 at 3764.59 (8.54 = 1.0 ATR below/above the last entry), basket 1.36 lot, floating -5462.69; next add 8.54 further, trail arms 8.54 beyond the basket breakeven
+  IS	0	13:11:19.297	FizyLB (XAUUSD.c,M15)	MART EVENT MART ADD XAUUSD.c | SELL level 17: 0.17 at 3773.53 (8.81 = 1.0 ATR below/above the last entry), basket 1.53 lot, floating -6683.01; next add 8.81 further, trail arms 8.81 beyond the basket breakeven
+  w: telegram ok: MART SELL XAUUSD.c
+  w: status message already sent today
   w: telegram ok: MART ADD XAUUSD.c
   w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: telegram ok: MART ADD XAUUSD.c
-  w: shift end: done=False, state=2026.12.03 14:48:45|0|0
+  w: shift end: done=False, state=2026.12.03 20:25:42|0|0
