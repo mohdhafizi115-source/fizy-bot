@@ -1,4 +1,4 @@
-run (UTC): started 2026-12-05 00:00:01  finished 00:00:02  broker time: 2026-12-05 02:00
+run (UTC): started 2026-12-05 00:01:01  finished 00:01:02  broker time: 2026-12-05 02:01
 XAUUSD   deriv       6000  market closed (last candle 2026-12-04 22:45)
 XAUUSD London breakout: sl hit (-234 pips)
 XAUUSD RSI2 pullback: watching
